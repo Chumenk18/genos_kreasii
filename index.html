@@ -1,0 +1,1033 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <!--
+    ══════════════════════════════════════════════════════════════════
+    LANDING PAGE — GENOS SOFTWARE KREASI
+    ══════════════════════════════════════════════════════════════════
+    ASET BRAND : logo-transparan.png (navbar & footer)
+                 ikon-transparan.png (favicon)
+                 website/mobile/ar/uiux/iot/data-preview.gif (kartu layanan + hero)
+    WARNA BRAND: #F06000 (dari logo) · hover #D65400 · tint #FFF3E9
+    WHATSAPP   : 6289688361141 (+62 896-8836-1141)
+
+    KUSTOMISASI TERSISA:
+    - Instagram footer: gulir ke tag <script> paling bawah halaman,
+      cari objek SITE, lalu ubah nilai "instagram".
+    Nama brand, logo, dan nomor WhatsApp sudah terpasang otomatis
+    di seluruh halaman.
+
+    KEPATUHAN META ADS: Seluruh copywriting di halaman ini difokuskan
+    pada konsultasi, mentoring, bimbingan olah data, dan pengembangan
+    purwarupa (prototype) — sesuai standar iklan Meta.
+    ══════════════════════════════════════════════════════════════════
+  -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GENOS SOFTWARE KREASI — Konsultasi Riset &amp; Pengembangan Purwarupa Digital</title>
+  <meta name="description" content="Konsultasi riset, bimbingan olah data, serta pengembangan purwarupa (prototype) aplikasi web, mobile, UI/UX, AR 3D, dan IoT yang terstruktur, transparan, dan edukatif.">
+  <meta name="theme-color" content="#F06000">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="GENOS SOFTWARE KREASI — Konsultasi Riset &amp; Pengembangan Purwarupa Digital">
+  <meta property="og:description" content="Solusi konsultasi riset, bimbingan olah data, serta pengembangan purwarupa aplikasi web, mobile, UI/UX, AR 3D, dan IoT yang transparan dan edukatif.">
+  <meta property="og:type" content="website">
+
+  <!-- Ikon situs (favicon) & ikon aplikasi -->
+  <link rel="icon" type="image/png" href="ikon-transparan.png">
+  <link rel="apple-touch-icon" href="ikon-transparan.png">
+
+  <!-- Font: Plus Jakarta Sans (judul) + Inter (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS (CDN) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            display: ['"Plus Jakarta Sans"', 'Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            primary: { DEFAULT: '#F06000', dark: '#D65400', soft: '#FFF3E9' },
+            cream: '#FAF8F3',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-padding-top: 96px; }
+    body { overflow-x: clip; }
+    ::selection { background: #F06000; color: #fff; }
+
+    /* Pola titik halus (hero & kartu dekoratif) */
+    .dots {
+      background-image: radial-gradient(circle, currentColor 1.1px, transparent 1.1px);
+      background-size: 24px 24px;
+    }
+
+    /* Efek kaca (navbar & kartu melayang) */
+    .glass {
+      background: rgba(255, 255, 255, .72);
+      -webkit-backdrop-filter: blur(20px) saturate(1.5);
+      backdrop-filter: blur(20px) saturate(1.5);
+    }
+
+    /* Garis progres gulir */
+    #scroll-progress { transition: width .12s linear; }
+
+    /* Navbar saat halaman digulir */
+    #site-header.is-scrolled { box-shadow: 0 12px 32px -16px rgba(28, 25, 23, .16); }
+    #site-header.is-scrolled .glass { background: rgba(255, 255, 255, .88); }
+
+    /* Denyut tombol WhatsApp melayang */
+    @keyframes wa-pulse {
+      0%   { box-shadow: 0 0 0 0 rgba(37, 211, 102, .45); }
+      70%  { box-shadow: 0 0 0 18px rgba(37, 211, 102, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(37, 211, 102, 0); }
+    }
+    .animate-wa-pulse { animation: wa-pulse 2.4s cubic-bezier(.4, 0, .6, 1) infinite; }
+
+    /* Melayang lembut (kartu dekoratif hero) */
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50%      { transform: translateY(-12px); }
+    }
+    .animate-floaty       { animation: floaty 6s ease-in-out infinite; }
+    .animate-floaty-slow  { animation: floaty 9s ease-in-out infinite; }
+
+    /* Titik status berkedip */
+    @keyframes blink-dot {
+      0%, 100% { opacity: 1; }
+      50%      { opacity: .3; }
+    }
+    .blink-dot { animation: blink-dot 1.6s ease-in-out infinite; }
+
+    /* Batang grafik mockup tumbuh saat halaman dibuka */
+    @keyframes grow-bar {
+      from { transform: scaleY(.05); }
+      to   { transform: scaleY(1); }
+    }
+    .mock-bar {
+      transform-origin: bottom;
+      animation: grow-bar .9s cubic-bezier(.22, 1, .36, 1) backwards;
+    }
+
+    /* Marquee teknologi */
+    @keyframes marquee {
+      to { transform: translateX(-50%); }
+    }
+    .marquee { animation: marquee 32s linear infinite; }
+    .marquee:hover { animation-play-state: paused; }
+
+    /* Animasi elemen masuk layar */
+    html [data-reveal] {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .65s cubic-bezier(.22, 1, .36, 1), transform .65s cubic-bezier(.22, 1, .36, 1);
+    }
+    html [data-reveal].revealed { opacity: 1; transform: translateY(0); }
+
+    /* Akordeon FAQ */
+    .faq-a { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .38s cubic-bezier(.22, 1, .36, 1); }
+    .faq-a > div { overflow: hidden; }
+    .faq-item.open .faq-a { grid-template-rows: 1fr; }
+    .faq-chev { transition: transform .3s ease, background-color .3s ease, color .3s ease; }
+    .faq-btn:hover .faq-chev { background: #FFF3E9; color: #F06000; }
+    .faq-item.open .faq-chev { transform: rotate(180deg); background: #FFF3E9; color: #F06000; }
+
+    /* Menu seluler */
+    #mobile-menu:not(.hidden) { animation: menu-in .28s ease; }
+    @keyframes menu-in {
+      from { opacity: 0; transform: translateY(-10px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Warna token cuplikan kode */
+    .tok-k { color: #FDBA74; } /* kata kunci */
+    .tok-f { color: #FCD34D; } /* fungsi */
+    .tok-s { color: #6EE7B7; } /* string */
+    .tok-c { color: #78716C; } /* komentar / nomor baris */
+
+    /* Hormati preferensi pengguna: kurangi gerakan */
+    @media (prefers-reduced-motion: reduce) {
+      html, html.scroll-smooth { scroll-behavior: auto; }
+      html [data-reveal] { opacity: 1; transform: none; transition: none; }
+      .animate-wa-pulse, .animate-floaty, .animate-floaty-slow, .blink-dot, .mock-bar,
+      .marquee, #mobile-menu:not(.hidden) { animation: none; }
+    }
+  </style>
+</head>
+
+<body class="bg-cream font-sans text-stone-600 antialiased">
+
+  <!-- Fallback tanpa JavaScript -->
+  <noscript>
+    <style>[data-reveal]{opacity:1 !important;transform:none !important}</style>
+  </noscript>
+
+  <!-- Garis progres gulir (di atas navbar) -->
+  <div class="fixed inset-x-0 top-0 z-[60] h-[3px] bg-stone-200/70" aria-hidden="true">
+    <div id="scroll-progress" class="h-full w-0 bg-gradient-to-r from-primary via-amber-400 to-rose-400"></div>
+  </div>
+
+  <!-- Simbol ikon WhatsApp (digunakan berulang di seluruh halaman) -->
+  <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false" style="position:absolute">
+    <defs>
+      <symbol id="ic-wa" viewBox="0 0 24 24">
+        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <!-- ════════════════════════ NAVBAR (STICKY + GLASSMORPHISM) ════════════════════════ -->
+  <header id="site-header" class="fixed inset-x-0 top-0 z-50">
+    <div class="glass border-b border-stone-200/60">
+      <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6 lg:h-[4.25rem] lg:px-8" aria-label="Navigasi utama">
+
+        <!-- Logo -->
+        <a href="#" class="flex items-center" aria-label="Kembali ke bagian atas">
+          <img src="logo-transparan.png" alt="Logo GENOS SOFTWARE KREASI" data-brand-alt class="h-9 w-auto lg:h-10" width="640" height="152">
+        </a>
+
+        <!-- Navigasi tengah (desktop) -->
+        <div class="hidden items-center gap-1 lg:flex">
+          <a href="#layanan" class="rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-primary-soft hover:text-stone-900">Layanan</a>
+          <a href="#keunggulan" class="rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-primary-soft hover:text-stone-900">Keunggulan</a>
+          <a href="#alur-kerja" class="rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-primary-soft hover:text-stone-900">Alur Kerja</a>
+          <a href="#faq" class="rounded-full px-4 py-2 text-sm font-medium text-stone-600 transition-colors hover:bg-primary-soft hover:text-stone-900">FAQ</a>
+        </div>
+
+        <!-- CTA + hamburger -->
+        <div class="flex items-center gap-2.5">
+          <a data-wa href="https://wa.me/6289688361141?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20pengembangan%20sistem%2Friset." target="_blank" rel="noopener noreferrer"
+             class="hidden items-center gap-2 rounded-full bg-primary px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-primary/25 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-dark focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 sm:inline-flex">
+            <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>
+            Konsultasi Gratis
+          </a>
+          <button id="menu-toggle" type="button"
+                  class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-stone-200/80 bg-white/70 text-stone-700 transition-colors hover:bg-primary-soft lg:hidden"
+                  aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+            <i data-lucide="menu" id="icon-open" class="h-5 w-5"></i>
+            <i data-lucide="x" id="icon-close" class="hidden h-5 w-5"></i>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Drawer menu seluler -->
+      <div id="mobile-menu" class="hidden lg:hidden">
+        <nav class="space-y-1 border-t border-stone-200/60 px-4 py-4" aria-label="Navigasi seluler">
+          <a href="#layanan" class="block rounded-xl px-4 py-3 text-base font-medium text-stone-700 transition-colors hover:bg-primary-soft">Layanan</a>
+          <a href="#keunggulan" class="block rounded-xl px-4 py-3 text-base font-medium text-stone-700 transition-colors hover:bg-primary-soft">Keunggulan</a>
+          <a href="#alur-kerja" class="block rounded-xl px-4 py-3 text-base font-medium text-stone-700 transition-colors hover:bg-primary-soft">Alur Kerja</a>
+          <a href="#faq" class="block rounded-xl px-4 py-3 text-base font-medium text-stone-700 transition-colors hover:bg-primary-soft">FAQ</a>
+          <a data-wa href="https://wa.me/6289688361141?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20pengembangan%20sistem%2Friset." target="_blank" rel="noopener noreferrer"
+             class="mt-2 flex items-center justify-center gap-2.5 rounded-xl bg-primary px-4 py-3.5 text-base font-semibold text-white shadow-lg shadow-primary/25">
+            <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>
+            Konsultasi Gratis
+          </a>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ════════════════════════ HERO ════════════════════════ -->
+    <section class="relative isolate overflow-hidden pt-28 pb-20 sm:pt-32 lg:pb-24">
+
+      <!-- Dekorasi latar: pola titik + aurora hangat -->
+      <div class="absolute inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div class="dots absolute inset-0 text-stone-400/40" style="background-size:26px 26px"></div>
+        <div class="absolute -top-40 -right-[10%] h-[36rem] w-[36rem] rounded-full bg-gradient-to-br from-orange-200/70 via-amber-100/50 to-transparent blur-3xl"></div>
+        <div class="absolute top-64 -left-[12%] h-[30rem] w-[30rem] rounded-full bg-gradient-to-tr from-rose-100/70 to-orange-100/50 blur-3xl"></div>
+        <div class="absolute inset-x-0 bottom-0 h-44 bg-gradient-to-b from-transparent to-cream"></div>
+      </div>
+
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="grid items-center gap-14 lg:grid-cols-12 lg:gap-10 xl:gap-16">
+
+          <!-- ── Kolom teks ── -->
+          <div class="lg:col-span-5" data-reveal>
+
+            <!-- Pill badge -->
+            <span class="inline-flex items-center gap-2 rounded-full border border-orange-200/70 bg-primary-soft/90 px-4 py-1.5 text-xs font-semibold text-orange-900 shadow-sm backdrop-blur">
+              <i data-lucide="sparkles" class="h-3.5 w-3.5 text-primary"></i>
+              Partner Teknologi &amp; Konsultasi Riset Terpercaya
+            </span>
+
+            <h1 class="mt-6 font-display text-4xl font-extrabold leading-[1.06] tracking-tight text-stone-900 text-balance sm:text-5xl lg:text-[2.75rem] xl:text-[3.35rem]">
+              Konsultasi Riset &amp; Pengembangan Sistem Digital Anda dengan
+              <span class="bg-gradient-to-r from-primary to-amber-500 bg-clip-text text-transparent">Pendampingan Ahli</span>
+            </h1>
+
+            <p class="mt-5 max-w-xl text-base leading-relaxed text-stone-600 sm:text-lg">
+              Solusi konsultasi riset, bimbingan olah data, serta pengembangan aplikasi web, mobile, UI/UX, AR 3D, dan IoT yang terstruktur, transparan, dan sesuai standar akademik maupun industri.
+            </p>
+
+            <!-- CTA -->
+            <div class="mt-8 flex flex-col gap-3.5 sm:flex-row">
+              <a data-wa href="https://wa.me/6289688361141?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20pengembangan%20sistem%2Friset." target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2 rounded-full bg-primary px-5 py-3 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-dark hover:shadow-xl hover:shadow-primary/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30 sm:px-6 sm:py-3.5 sm:text-[15px]">
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>
+                Konsultasi Sekarang via WhatsApp
+              </a>
+              <a href="#layanan"
+                 class="inline-flex items-center justify-center gap-2 rounded-full border border-stone-300/80 bg-white/80 px-5 py-3 text-sm font-semibold text-stone-700 backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-stone-400 hover:bg-white hover:shadow-lg hover:shadow-stone-900/5 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/20 sm:px-6 sm:py-3.5 sm:text-[15px]">
+                Eksplorasi Layanan
+                <i data-lucide="arrow-right" class="h-5 w-5 text-stone-400"></i>
+              </a>
+            </div>
+
+            <!-- Statistik kerja sama -->
+            <div class="mt-6 inline-flex max-w-md items-center gap-3.5 rounded-2xl border border-stone-200/80 bg-white/80 px-4 py-3 shadow-sm backdrop-blur">
+              <span class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-amber-500 text-white shadow-lg shadow-primary/25">
+                <i data-lucide="users" class="h-5 w-5"></i>
+              </span>
+              <span class="text-left">
+                <span class="block font-display text-lg font-extrabold leading-none text-stone-900">100+ <span class="text-sm font-bold text-primary">Orang</span></span>
+                <span class="mt-1 block text-xs text-stone-500">Mahasiswa, peneliti &amp; instansi telah bekerja sama dengan kami</span>
+              </span>
+            </div>
+
+            <!-- Baris kepercayaan -->
+            <div class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-stone-500">
+              <span class="inline-flex items-center gap-2">
+                <i data-lucide="shield-check" class="h-4 w-4 text-emerald-500"></i>
+                Konsultasi awal <span class="font-semibold text-stone-700">gratis</span>, tanpa komitmen
+              </span>
+              <span class="inline-flex items-center gap-2">
+                <i data-lucide="clock" class="h-4 w-4 text-primary"></i>
+                Respons cepat: 09.00–21.00 WIB
+              </span>
+            </div>
+          </div>
+
+          <!-- ── Kolom visual: mockup dashboard purwarupa ── -->
+          <div class="mt-6 lg:col-span-7 lg:mt-0" data-reveal style="transition-delay:120ms">
+            <div class="relative mx-auto max-w-xl lg:max-w-none">
+
+              <!-- Glow belakang kartu -->
+              <div class="absolute -inset-5 rounded-[2.5rem] bg-gradient-to-tr from-orange-300/40 via-amber-200/30 to-rose-300/30 blur-2xl" aria-hidden="true"></div>
+
+              <!-- Dua kartu GIF: Website & Mobile -->
+              <div class="relative grid grid-cols-2 gap-3 sm:gap-5">
+                <div class="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-2xl shadow-stone-900/10">
+                  <div class="flex items-center justify-between border-b border-stone-200/70 bg-stone-50/70 px-3 py-2 sm:px-4 sm:py-3">
+                    <span class="text-[11px] sm:text-[12px] font-semibold text-stone-800">Pengembangan Website</span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-[10px] font-bold text-orange-800 ring-1 ring-orange-200/60">Live</span>
+                  </div>
+                  <img src="website-preview.gif" alt="Animasi pengembangan website" class="block w-full" width="480" height="300" loading="lazy">
+                </div>
+                <div class="overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-2xl shadow-stone-900/10">
+                  <div class="flex items-center justify-between border-b border-stone-200/70 bg-stone-50/70 px-3 py-2 sm:px-4 sm:py-3">
+                    <span class="text-[11px] sm:text-[12px] font-semibold text-stone-800">Aplikasi Mobile</span>
+                    <span class="inline-flex items-center gap-1.5 rounded-full bg-primary-soft px-2.5 py-1 text-[10px] font-bold text-orange-800 ring-1 ring-orange-200/60">Live</span>
+                  </div>
+                  <img src="mobile-preview.gif" alt="Animasi pengembangan aplikasi mobile" class="block w-full" width="480" height="300" loading="lazy">
+                </div>
+              </div>
+
+              <!-- Kartu melayang: AR -->
+              <div class="animate-floaty absolute -top-6 -right-3 z-20 hidden sm:block lg:-right-6">
+                <div class="glass flex items-center gap-3 rounded-2xl border border-white/60 p-3.5 pr-4 shadow-xl shadow-stone-900/10">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-amber-400 to-orange-500 text-white">
+                    <i data-lucide="scan-line" class="h-4 w-4"></i>
+                  </span>
+                  <span>
+                    <span class="block text-[11px] font-semibold text-stone-900">AR Marker Terdeteksi</span>
+                    <span class="block text-[10px] text-stone-500">Unity Engine · real-time</span>
+                  </span>
+                </div>
+              </div>
+
+              <!-- Kartu melayang: IoT -->
+              <div class="animate-floaty-slow absolute -bottom-6 -left-3 z-20 hidden sm:block lg:-left-6">
+                <div class="glass flex items-center gap-3 rounded-2xl border border-white/60 p-3.5 pr-4 shadow-xl shadow-stone-900/10">
+                  <span class="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-rose-500 text-white">
+                    <i data-lucide="cpu" class="h-4 w-4"></i>
+                  </span>
+                  <span>
+                    <span class="block text-[11px] font-semibold text-stone-900">Sensor IoT Aktif</span>
+                    <span class="block text-[10px] text-stone-500">27.4°C · RH 61% · <span class="font-semibold text-emerald-600">online</span></span>
+                  </span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ MARQUEE TEKNOLOGI ════════════════════════ -->
+    <section class="border-y border-stone-200/70 bg-white py-6" aria-label="Teknologi yang kami gunakan">
+      <div class="relative overflow-hidden">
+        <div class="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-white to-transparent sm:w-24" aria-hidden="true"></div>
+        <div class="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-white to-transparent sm:w-24" aria-hidden="true"></div>
+        <p class="mb-4 px-4 text-center text-[11px] font-bold uppercase tracking-[0.2em] text-stone-400">Teknologi yang kami gunakan</p>
+        <div class="marquee flex w-max">
+          <ul class="flex items-center gap-10 pr-10">
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>React</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Flutter</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Laravel</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Python</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Figma</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Unity</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Arduino · ESP32</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Node.js</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>MySQL</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Tailwind CSS</li>
+          </ul>
+          <ul class="flex items-center gap-10 pr-10" aria-hidden="true">
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>React</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Flutter</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Laravel</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Python</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Figma</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Unity</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Arduino · ESP32</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Node.js</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>MySQL</li>
+            <li class="flex items-center gap-2.5 text-sm font-semibold text-stone-500"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Tailwind CSS</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ LAYANAN (BENTO GRID) ════════════════════════ -->
+    <section id="layanan" class="relative py-20 sm:py-24 lg:py-28">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-orange-800 ring-1 ring-orange-200/60">
+            <i data-lucide="layers" class="h-3.5 w-3.5 text-primary"></i>
+            Layanan
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-stone-900 text-balance sm:text-4xl">Layanan Teknis &amp; Pendampingan Riset</h2>
+          <p class="mt-4 text-base leading-relaxed text-stone-600 sm:text-lg">Pendekatan kolaboratif dan edukatif untuk membantu pengembangan purwarupa (<em>prototype</em>) serta analisis data Anda.</p>
+        </div>
+
+        <div class="mt-12 grid grid-cols-1 gap-4 sm:mt-14 sm:grid-cols-2 sm:gap-5 lg:grid-cols-6">
+
+          <!-- 1. Konsultasi Riset & Tugas Akhir (unggulan) -->
+          <article class="group relative overflow-hidden rounded-2xl bg-gradient-to-br from-orange-400 via-primary to-orange-700 p-6 text-white shadow-lg shadow-primary/25 transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/40 sm:col-span-2 sm:p-7 lg:col-span-4" data-reveal>
+            <div class="dots absolute -right-10 -top-10 h-48 w-48 rotate-12 text-white/15" aria-hidden="true"></div>
+            <span class="absolute right-5 top-5 rounded-full bg-white/15 px-3 py-1 text-[11px] font-semibold ring-1 ring-white/25 backdrop-blur">Sesi awal gratis</span>
+            <div class="relative">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-white/15 ring-1 ring-white/25 backdrop-blur">
+                <i data-lucide="microscope" class="h-6 w-6"></i>
+              </div>
+              <h3 class="mt-5 font-display text-xl font-bold">Konsultasi Riset &amp; Tugas Akhir</h3>
+              <p class="mt-2.5 max-w-xl text-sm leading-relaxed text-orange-50">Pendampingan penyusunan metodologi penelitian, perancangan arsitektur sistem, dan diskusi teknis penyelesaian masalah riset.</p>
+              <ul class="mt-6 space-y-2.5 border-t border-white/15 pt-5 text-sm text-orange-50">
+                <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/25 text-emerald-200"><i data-lucide="check" class="h-3 w-3"></i></span>Bimbingan rumusan masalah &amp; metodologi</li>
+                <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/25 text-emerald-200"><i data-lucide="check" class="h-3 w-3"></i></span>Desain arsitektur &amp; alur kerja sistem</li>
+                <li class="flex items-center gap-2.5"><span class="flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-emerald-400/25 text-emerald-200"><i data-lucide="check" class="h-3 w-3"></i></span>Rencana teknis pengerjaan yang terukur</li>
+              </ul>
+              <a data-wa href="https://wa.me/6289688361141?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20pengembangan%20sistem%2Friset." target="_blank" rel="noopener noreferrer"
+                 class="mt-6 inline-flex items-center gap-1.5 text-sm font-semibold text-white underline decoration-white/40 decoration-2 underline-offset-4 transition-colors hover:decoration-white">
+                Mulai diskusi gratis
+                <i data-lucide="arrow-right" class="h-4 w-4"></i>
+              </a>
+            </div>
+          </article>
+
+          <!-- 2. Pengembangan Website -->
+          <article class="group relative rounded-2xl border border-stone-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:shadow-xl hover:shadow-orange-500/10 lg:col-span-2" data-reveal style="transition-delay:60ms">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary ring-1 ring-orange-200/60 transition-transform duration-300 group-hover:scale-110">
+              <i data-lucide="globe" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-stone-900">Pengembangan Website</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Pembuatan aplikasi web responsif berbasis framework modern untuk kebutuhan bisnis, instansi, maupun purwarupa (<em>prototype</em>) penelitian.</p>
+            <div class="mt-4 overflow-hidden rounded-xl border border-stone-200/80">
+              <img src="website-preview.gif" alt="Animasi contoh halaman website yang dikembangkan" class="block w-full" width="480" height="300" loading="lazy">
+            </div>
+          </article>
+
+          <!-- 3. Pengembangan Aplikasi Mobile -->
+          <article class="group relative rounded-2xl border border-stone-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:shadow-xl hover:shadow-orange-500/10 lg:col-span-2" data-reveal>
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100 transition-transform duration-300 group-hover:scale-110">
+              <i data-lucide="smartphone" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-stone-900">Pengembangan Aplikasi Mobile</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Rancang bangun aplikasi Android &amp; iOS dengan performa optimal, antarmuka bersih, dan integrasi API yang terukur.</p>
+            <div class="mt-4 overflow-hidden rounded-xl border border-stone-200/80">
+              <img src="mobile-preview.gif" alt="Animasi mockup aplikasi mobile" class="block w-full" width="480" height="300" loading="lazy">
+            </div>
+          </article>
+
+          <!-- 4. Media Pembelajaran AR 3D -->
+          <article class="group relative rounded-2xl border border-stone-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:shadow-xl hover:shadow-orange-500/10 lg:col-span-2" data-reveal style="transition-delay:50ms">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-rose-100 transition-transform duration-300 group-hover:scale-110">
+              <i data-lucide="box" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-stone-900">Media Pembelajaran AR 3D</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Pengembangan aplikasi <em>Augmented Reality</em> interaktif lengkap dengan pemodelan aset 3D untuk kebutuhan edukasi dan visualisasi.</p>
+            <div class="mt-4 overflow-hidden rounded-xl border border-stone-200/80">
+              <img src="ar-preview.gif" alt="Animasi visualisasi aset 3D AR" class="block w-full" width="480" height="300" loading="lazy">
+            </div>
+          </article>
+
+          <!-- 5. Desain UI/UX -->
+          <article class="group relative rounded-2xl border border-stone-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:shadow-xl hover:shadow-orange-500/10 lg:col-span-2" data-reveal style="transition-delay:100ms">
+            <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-primary-soft text-primary ring-1 ring-orange-200/60 transition-transform duration-300 group-hover:scale-110">
+              <i data-lucide="pen-tool" class="h-5 w-5"></i>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-stone-900">Desain UI/UX</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Perancangan antarmuka pengguna (<em>wireframe</em> hingga <em>high-fidelity prototype</em> di Figma) yang berfokus pada kemudahan dan pengalaman pengguna.</p>
+            <div class="mt-4 overflow-hidden rounded-xl border border-stone-200/80">
+              <img src="uiux-preview.gif" alt="Animasi proses desain UI/UX" class="block w-full" width="480" height="300" loading="lazy">
+            </div>
+          </article>
+
+          <!-- 6. Prototipe Mikrokontroller & IoT -->
+          <article class="group relative rounded-2xl border border-stone-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:shadow-xl hover:shadow-orange-500/10 lg:col-span-3" data-reveal>
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-amber-50 text-amber-600 ring-1 ring-amber-100 transition-transform duration-300 group-hover:scale-110">
+                <i data-lucide="cpu" class="h-5 w-5"></i>
+              </div>
+              <div class="flex flex-wrap justify-end gap-1.5">
+                <span class="rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-[11px] font-medium text-stone-500">ESP32</span>
+                <span class="rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-[11px] font-medium text-stone-500">Arduino</span>
+                <span class="rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-[11px] font-medium text-stone-500">Sensor</span>
+              </div>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-stone-900">Prototipe Mikrokontroller &amp; IoT</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Perakitan perangkat keras berbasis sensor dan mikrokontroller, integrasi modul, serta pemrograman sistem tertanam (<em>embedded system</em>).</p>
+            <div class="mt-4 overflow-hidden rounded-xl border border-stone-200/80">
+              <img src="iot-preview.gif" alt="Animasi prototipe mikrokontroller dan sensor IoT" class="block w-full" width="480" height="300" loading="lazy">
+            </div>
+          </article>
+
+          <!-- 7. Bimbingan Olah Data -->
+          <article class="group relative rounded-2xl border border-stone-200/80 bg-white p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:shadow-xl hover:shadow-orange-500/10 lg:col-span-3" data-reveal style="transition-delay:60ms">
+            <div class="flex items-start justify-between gap-4">
+              <div class="flex h-11 w-11 items-center justify-center rounded-xl bg-rose-50 text-rose-600 ring-1 ring-rose-100 transition-transform duration-300 group-hover:scale-110">
+                <i data-lucide="trending-up" class="h-5 w-5"></i>
+              </div>
+              <div class="flex flex-wrap justify-end gap-1.5">
+                <span class="rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-[11px] font-medium text-stone-500">Python</span>
+                <span class="rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-[11px] font-medium text-stone-500">SPSS</span>
+                <span class="rounded-full border border-stone-200 bg-stone-100 px-2.5 py-1 text-[11px] font-medium text-stone-500">Excel</span>
+              </div>
+            </div>
+            <h3 class="mt-4 font-display text-lg font-bold text-stone-900">Bimbingan Olah Data</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Pendampingan analisis statistik, pengolahan <em>dataset</em>, pengujian model, serta interpretasi hasil yang akurat dan mudah dipahami.</p>
+            <div class="mt-4 overflow-hidden rounded-xl border border-stone-200/80">
+              <img src="data-preview.gif" alt="Animasi grafik hasil olah data" class="block w-full" width="480" height="300" loading="lazy">
+            </div>
+          </article>
+
+          <!-- 8. Jasa Pengembangan Sistem & Aplikasi (kartu gelap lebar, border graden) -->
+          <article class="group relative rounded-2xl bg-gradient-to-br from-orange-500/70 via-stone-500/20 to-amber-400/50 p-px transition-all duration-300 hover:-translate-y-1 hover:shadow-2xl hover:shadow-primary/20 sm:col-span-2 lg:col-span-6" data-reveal>
+            <div class="relative h-full overflow-hidden rounded-[15px] bg-stone-950 p-6 sm:p-7">
+              <div class="absolute -top-24 right-16 h-56 w-56 rounded-full bg-primary/25 blur-3xl" aria-hidden="true"></div>
+              <div class="absolute -bottom-28 left-1/3 h-56 w-56 rounded-full bg-amber-500/15 blur-3xl" aria-hidden="true"></div>
+              <div class="dots absolute inset-0 text-white/5" aria-hidden="true"></div>
+              <div class="relative flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+                <div class="max-w-2xl">
+                  <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-amber-500 text-white shadow-lg shadow-primary/30">
+                    <i data-lucide="workflow" class="h-6 w-6"></i>
+                  </div>
+                  <h3 class="mt-4 font-display text-xl font-bold text-white">Jasa Pengembangan <span class="bg-gradient-to-r from-orange-400 to-amber-300 bg-clip-text text-transparent">Sistem &amp; Aplikasi</span></h3>
+                  <p class="mt-2.5 text-sm leading-relaxed text-stone-400">Solusi <em>custom software</em> (ERP, POS, sistem informasi manajemen) yang disesuaikan dengan alur kerja spesifik instansi atau usaha Anda.</p>
+                  <div class="mt-5 flex flex-wrap gap-2">
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-stone-300 transition-colors hover:border-orange-400/50 hover:text-orange-200">ERP</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-stone-300 transition-colors hover:border-orange-400/50 hover:text-orange-200">POS</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-stone-300 transition-colors hover:border-orange-400/50 hover:text-orange-200">Sistem Informasi Manajemen</span>
+                    <span class="rounded-full border border-white/10 bg-white/5 px-3 py-1 text-xs font-medium text-stone-300 transition-colors hover:border-orange-400/50 hover:text-orange-200">Aplikasi Custom</span>
+                  </div>
+                </div>
+                <a data-wa href="https://wa.me/6289688361141?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20pengembangan%20sistem%2Friset." target="_blank" rel="noopener noreferrer"
+                   class="inline-flex shrink-0 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-primary to-amber-500 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-primary/40 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30">
+                  Diskusikan Kebutuhan Anda
+                  <i data-lucide="arrow-up-right" class="h-4 w-4"></i>
+                </a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ JURUSAN ════════════════════════ -->
+    <section class="pb-16 sm:pb-20" aria-label="Jurusan yang didampingi">
+      <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 lg:px-8" data-reveal>
+        <span class="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-orange-800 ring-1 ring-orange-200/60">
+          <i data-lucide="graduation-cap" class="h-3.5 w-3.5 text-primary"></i>
+          Cakupan Jurusan
+        </span>
+        <h2 class="mt-4 font-display text-2xl font-extrabold tracking-tight text-stone-900 text-balance sm:text-3xl">Jurusan yang Kami Dampingi</h2>
+        <p class="mt-3 text-base leading-relaxed text-stone-600">Pendampingan riset, olah data, dan pengembangan purwarupa yang disesuaikan dengan karakteristik bidang studi Anda.</p>
+        <div class="mt-8 flex flex-wrap justify-center gap-2.5">
+          <span class="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Teknik Informatika</span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Teknik Komputer</span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Sistem Informasi</span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Multimedia</span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Teknik Elektro</span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Manajemen Sistem Informasi</span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Sistem Digital</span>
+          <span class="inline-flex items-center gap-2 rounded-full border border-stone-200/80 bg-white px-4 py-2 text-sm font-medium text-stone-700 shadow-sm transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700"><span class="h-1.5 w-1.5 rounded-full bg-primary"></span>Ekonomi</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ KEUNGGULAN ════════════════════════ -->
+    <section id="keunggulan" class="border-y border-stone-200/80 bg-white py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-orange-800 ring-1 ring-orange-200/60">
+            <i data-lucide="zap" class="h-3.5 w-3.5 text-primary"></i>
+            Keunggulan
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-stone-900 text-balance sm:text-4xl">Kenapa Memilih Kami</h2>
+          <p class="mt-4 text-base leading-relaxed text-stone-600 sm:text-lg">Standar kerja profesional yang transparan, terukur, dan selalu berorientasi pada pemahaman Anda.</p>
+        </div>
+
+        <div class="mt-12 grid gap-5 sm:mt-14 sm:grid-cols-2 lg:grid-cols-4">
+
+          <article class="group relative rounded-2xl border border-stone-200/70 bg-cream p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:bg-white hover:shadow-xl hover:shadow-orange-500/10 sm:p-7" data-reveal>
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-amber-500 text-white shadow-lg shadow-primary/25">
+                <i data-lucide="eye" class="h-6 w-6"></i>
+              </div>
+              <span class="font-display text-4xl font-extrabold text-stone-300/60 transition-colors group-hover:text-orange-200 select-none">01</span>
+            </div>
+            <h3 class="mt-6 font-display text-lg font-bold text-stone-900">100% Transparan &amp; Edukatif</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Setiap tahap pengembangan dijelaskan secara terbuka agar Anda memahami alur kerja sistem.</p>
+          </article>
+
+          <article class="group relative rounded-2xl border border-stone-200/70 bg-cream p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:bg-white hover:shadow-xl hover:shadow-orange-500/10 sm:p-7" data-reveal style="transition-delay:60ms">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-amber-500 text-white shadow-lg shadow-primary/25">
+                <i data-lucide="file-code-2" class="h-6 w-6"></i>
+              </div>
+              <span class="font-display text-4xl font-extrabold text-stone-300/60 transition-colors group-hover:text-orange-200 select-none">02</span>
+            </div>
+            <h3 class="mt-6 font-display text-lg font-bold text-stone-900">Source Code &amp; Dokumentasi Rapi</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Kode program terstruktur disertai panduan instalasi dan penggunaan sistem.</p>
+          </article>
+
+          <article class="group relative rounded-2xl border border-stone-200/70 bg-cream p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:bg-white hover:shadow-xl hover:shadow-orange-500/10 sm:p-7" data-reveal style="transition-delay:120ms">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-amber-500 text-white shadow-lg shadow-primary/25">
+                <i data-lucide="messages-square" class="h-6 w-6"></i>
+              </div>
+              <span class="font-display text-4xl font-extrabold text-stone-300/60 transition-colors group-hover:text-orange-200 select-none">03</span>
+            </div>
+            <h3 class="mt-6 font-display text-lg font-bold text-stone-900">Sesi Diskusi &amp; Mentoring Privat</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Tersedia sesi tanya jawab interaktif untuk membedah logika program maupun metode analisis data.</p>
+          </article>
+
+          <article class="group relative rounded-2xl border border-stone-200/70 bg-cream p-6 transition-all duration-300 hover:-translate-y-1 hover:border-orange-200/80 hover:bg-white hover:shadow-xl hover:shadow-orange-500/10 sm:p-7" data-reveal style="transition-delay:180ms">
+            <div class="flex items-start justify-between">
+              <div class="flex h-12 w-12 items-center justify-center rounded-xl bg-gradient-to-br from-primary to-amber-500 text-white shadow-lg shadow-primary/25">
+                <i data-lucide="calendar-check" class="h-6 w-6"></i>
+              </div>
+              <span class="font-display text-4xl font-extrabold text-stone-300/60 transition-colors group-hover:text-orange-200 select-none">04</span>
+            </div>
+            <h3 class="mt-6 font-display text-lg font-bold text-stone-900">Jadwal Pengerjaan Terukur</h3>
+            <p class="mt-2 text-sm leading-relaxed text-stone-600">Timeline jelas dengan pembaruan progres berkala sesuai target waktu Anda.</p>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ ALUR KERJA ════════════════════════ -->
+    <section id="alur-kerja" class="py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-orange-800 ring-1 ring-orange-200/60">
+            <i data-lucide="git-branch" class="h-3.5 w-3.5 text-primary"></i>
+            Alur Kerja
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-stone-900 text-balance sm:text-4xl">Alur Kerja Kolaborasi</h2>
+          <p class="mt-4 text-base leading-relaxed text-stone-600 sm:text-lg">Empat tahap sederhana dari diskusi awal hingga serah terima — selalu transparan di setiap langkahnya.</p>
+        </div>
+
+        <div class="relative mt-12 sm:mt-16">
+          <!-- Garis penghubung putus-putus (desktop) -->
+          <div class="absolute left-[12%] right-[12%] top-8 hidden border-t-2 border-dashed border-orange-300/70 lg:block" aria-hidden="true"></div>
+
+          <div class="grid gap-10 sm:grid-cols-2 sm:gap-x-8 lg:grid-cols-4 lg:gap-8">
+
+            <div class="group relative" data-reveal>
+              <div class="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-stone-200/80 bg-white shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-orange-300 group-hover:shadow-lg group-hover:shadow-orange-500/10">
+                <i data-lucide="message-square" class="h-7 w-7 text-primary"></i>
+              </div>
+              <p class="mt-6 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">Step 01</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">Diskusi Kebutuhan &amp; Konsep</h3>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600">Konsultasikan ide, spesifikasi sistem, atau kebutuhan analisis data Anda secara gratis.</p>
+            </div>
+
+            <div class="group relative" data-reveal style="transition-delay:70ms">
+              <div class="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-stone-200/80 bg-white shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-orange-300 group-hover:shadow-lg group-hover:shadow-orange-500/10">
+                <i data-lucide="clipboard-list" class="h-7 w-7 text-primary"></i>
+              </div>
+              <p class="mt-6 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">Step 02</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">Perencanaan &amp; Penawaran</h3>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600">Penyusunan ruang lingkup teknis, estimasi waktu, dan rincian biaya yang transparan.</p>
+            </div>
+
+            <div class="group relative" data-reveal style="transition-delay:140ms">
+              <div class="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-stone-200/80 bg-white shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-orange-300 group-hover:shadow-lg group-hover:shadow-orange-500/10">
+                <i data-lucide="code" class="h-7 w-7 text-primary"></i>
+              </div>
+              <p class="mt-6 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">Step 03</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">Pengembangan &amp; Bimbingan</h3>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600">Proses pengerjaan purwarupa atau olah data disertai sesi update dan diskusi berkala.</p>
+            </div>
+
+            <div class="group relative" data-reveal style="transition-delay:210ms">
+              <div class="relative z-10 flex h-16 w-16 items-center justify-center rounded-2xl border border-stone-200/80 bg-white shadow-sm transition-all duration-300 group-hover:-translate-y-1 group-hover:border-orange-300 group-hover:shadow-lg group-hover:shadow-orange-500/10">
+                <i data-lucide="package-check" class="h-7 w-7 text-primary"></i>
+              </div>
+              <p class="mt-6 text-[11px] font-bold uppercase tracking-[0.18em] text-primary">Step 04</p>
+              <h3 class="mt-2 font-display text-lg font-bold text-stone-900">Serah Terima &amp; Panduan</h3>
+              <p class="mt-2 text-sm leading-relaxed text-stone-600">Penyerahan penuh file sistem/hasil analisis beserta sesi demo dan panduan pengoperasian.</p>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ FAQ ════════════════════════ -->
+    <section id="faq" class="relative py-20 sm:py-24">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+
+        <div class="mx-auto max-w-2xl text-center" data-reveal>
+          <span class="inline-flex items-center gap-2 rounded-full bg-primary-soft px-3.5 py-1.5 text-[11px] font-bold uppercase tracking-[0.14em] text-orange-800 ring-1 ring-orange-200/60">
+            <i data-lucide="message-square" class="h-3.5 w-3.5 text-primary"></i>
+            FAQ
+          </span>
+          <h2 class="mt-4 font-display text-3xl font-extrabold tracking-tight text-stone-900 text-balance sm:text-4xl">Pertanyaan yang Sering Diajukan</h2>
+          <p class="mt-4 text-base leading-relaxed text-stone-600 sm:text-lg">Temukan jawaban cepat sebelum memulai konsultasi Anda.</p>
+        </div>
+
+        <div class="mx-auto mt-10 max-w-3xl sm:mt-12" data-reveal style="transition-delay:80ms">
+          <div class="divide-y divide-stone-200/80 overflow-hidden rounded-2xl border border-stone-200/80 bg-white shadow-sm">
+
+            <div class="faq-item open">
+              <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6" aria-expanded="true">
+                <span class="font-display text-[15px] font-semibold text-stone-900 sm:text-base">Bagaimana sistem konsultasi dan bimbingan teknis berlangsung?</span>
+                <span class="faq-chev flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500">
+                  <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                </span>
+              </button>
+              <div class="faq-a"><div class="px-5 sm:px-6">
+                <p class="pb-6 text-sm leading-relaxed text-stone-600 sm:text-[15px]">Sesi diskusi dilakukan secara daring (Google Meet/Zoom/WhatsApp) sesuai jadwal yang disepakati, membahas alur sistem, logika kode, hingga cara pengoperasian aplikasi.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6" aria-expanded="false">
+                <span class="font-display text-[15px] font-semibold text-stone-900 sm:text-base">Apakah saya mendapatkan source code penuh untuk pengembangan aplikasi/IoT?</span>
+                <span class="faq-chev flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500">
+                  <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                </span>
+              </button>
+              <div class="faq-a"><div class="px-5 sm:px-6">
+                <p class="pb-6 text-sm leading-relaxed text-stone-600 sm:text-[15px]">Ya, untuk layanan pengembangan sistem, website, mobile, AR, maupun IoT, Anda akan mendapatkan seluruh source code, database, serta panduan instalasinya.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6" aria-expanded="false">
+                <span class="font-display text-[15px] font-semibold text-stone-900 sm:text-base">Berapa lama estimasi waktu pengerjaan purwarupa sistem atau olah data?</span>
+                <span class="faq-chev flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500">
+                  <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                </span>
+              </button>
+              <div class="faq-a"><div class="px-5 sm:px-6">
+                <p class="pb-6 text-sm leading-relaxed text-stone-600 sm:text-[15px]">Durasi menyesuaikan tingkat kompleksitas fitur dan kebutuhan teknis, umumnya berkisar antara 3 hingga 14 hari kerja sesuai kesepakatan awal.</p>
+              </div></div>
+            </div>
+
+            <div class="faq-item">
+              <button type="button" class="faq-btn flex w-full items-center justify-between gap-4 px-5 py-5 text-left sm:px-6" aria-expanded="false">
+                <span class="font-display text-[15px] font-semibold text-stone-900 sm:text-base">Apakah tersedia sesi penjelasan sebelum sidang atau presentasi?</span>
+                <span class="faq-chev flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-stone-100 text-stone-500">
+                  <i data-lucide="chevron-down" class="h-4 w-4"></i>
+                </span>
+              </button>
+              <div class="faq-a"><div class="px-5 sm:px-6">
+                <p class="pb-6 text-sm leading-relaxed text-stone-600 sm:text-[15px]">Tersedia. Kami menyediakan sesi mentoring khusus untuk menjelaskan arsitektur sistem, alur data, dan fungsi setiap modul agar Anda siap mempresentasikannya.</p>
+              </div></div>
+            </div>
+
+          </div>
+
+          <!-- CTA bawah FAQ -->
+          <div class="mt-8 flex flex-col items-center gap-3 text-center" data-reveal style="transition-delay:140ms">
+            <p class="text-sm text-stone-500">Masih ada pertanyaan lain? Tim kami siap menjawabnya langsung.</p>
+            <a data-wa href="https://wa.me/6289688361141?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20pengembangan%20sistem%2Friset." target="_blank" rel="noopener noreferrer"
+               class="inline-flex items-center gap-2.5 rounded-full border border-stone-300/70 bg-white px-6 py-3 text-sm font-semibold text-stone-700 transition-all duration-300 hover:-translate-y-0.5 hover:border-orange-300 hover:text-orange-700 hover:shadow-lg hover:shadow-orange-500/10">
+              <svg class="h-4 w-4 text-emerald-500" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>
+              Tanya Langsung via WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ CTA BAND ════════════════════════ -->
+    <section class="relative pb-20 pt-0 sm:pb-24" aria-label="Ajakan konsultasi">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8" data-reveal>
+        <div class="relative overflow-hidden rounded-3xl bg-stone-950 px-6 py-14 text-center sm:px-12 sm:py-16 lg:py-20">
+          <div class="dots absolute inset-0 text-white/10" aria-hidden="true" style="background-size:28px 28px"></div>
+          <div class="absolute -top-24 left-1/2 h-64 w-[38rem] -translate-x-1/2 rounded-full bg-primary/25 blur-3xl" aria-hidden="true"></div>
+          <div class="absolute -bottom-32 -right-16 h-64 w-64 rounded-full bg-amber-500/15 blur-3xl" aria-hidden="true"></div>
+          <div class="relative mx-auto max-w-2xl">
+            <h2 class="font-display text-3xl font-extrabold tracking-tight text-white text-balance sm:text-4xl">Siap Mewujudkan <span class="bg-gradient-to-r from-amber-300 to-orange-400 bg-clip-text text-transparent">Ide Riset Anda</span> Menjadi Sistem Nyata?</h2>
+            <p class="mt-4 text-base leading-relaxed text-stone-300 sm:text-lg">Ceritakan kebutuhan teknis Anda hari ini — konsultasi pertama gratis dan tanpa komitmen apa pun.</p>
+            <div class="mt-8 flex flex-col items-center justify-center gap-3.5 sm:flex-row">
+              <a data-wa href="https://wa.me/6289688361141?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20pengembangan%20sistem%2Friset." target="_blank" rel="noopener noreferrer"
+                 class="inline-flex items-center justify-center gap-2.5 rounded-full bg-primary px-8 py-4 text-base font-semibold text-white shadow-xl shadow-primary/30 transition-all duration-300 hover:-translate-y-0.5 hover:bg-primary-dark focus:outline-none focus-visible:ring-4 focus-visible:ring-primary/30">
+                <svg class="h-5 w-5" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>
+                Konsultasi Gratis via WhatsApp
+              </a>
+              <a href="#alur-kerja" class="inline-flex items-center justify-center gap-2.5 rounded-full border border-white/15 bg-white/5 px-8 py-4 text-base font-semibold text-white backdrop-blur transition-all duration-300 hover:-translate-y-0.5 hover:border-white/30 hover:bg-white/10">
+                Lihat Alur Kerja
+                <i data-lucide="arrow-right" class="h-5 w-5"></i>
+              </a>
+            </div>
+            <p class="mt-7 inline-flex items-center gap-2 text-sm text-stone-400">
+              <i data-lucide="shield-check" class="h-4 w-4 text-emerald-400"></i>
+              Respons cepat · Senin–Sabtu 09.00–21.00 WIB
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ════════════════════════ DISCLAIMER KEPATUHAN ════════════════════════ -->
+    <section class="pb-16 pt-0 sm:pb-20" aria-label="Catatan kepatuhan akademik">
+      <div class="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8" data-reveal>
+        <div class="relative overflow-hidden rounded-2xl border border-stone-200/80 bg-white p-6 sm:p-7">
+          <div class="dots absolute right-0 top-0 h-32 w-32 text-stone-200" aria-hidden="true"></div>
+          <div class="relative flex flex-col gap-4 sm:flex-row sm:items-start">
+            <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-primary-soft text-primary ring-1 ring-orange-200/60">
+              <i data-lucide="info" class="h-5 w-5"></i>
+            </span>
+            <div>
+              <p class="font-display text-sm font-bold text-stone-900">Catatan Kepatuhan Akademik</p>
+              <p class="mt-2 text-[13px] leading-relaxed text-stone-500 sm:text-sm">Layanan kami berfokus sepenuhnya pada konsultasi metode, bimbingan teknis, olah data, dan pengembangan purwarupa (prototype) perangkat lunak maupun keras sebagai sarana pendukung riset dan pembelajaran. Kami tidak melayani jasa penulisan karya ilmiah penuh atau praktik kecurangan akademik.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ════════════════════════ FOOTER ════════════════════════ -->
+  <footer class="relative overflow-hidden bg-stone-950 text-stone-400">
+    <div class="dots absolute -right-24 -top-24 h-72 w-72 text-white/10" aria-hidden="true"></div>
+    <div class="dots absolute -bottom-20 -left-32 h-72 w-72 text-white/5" aria-hidden="true"></div>
+
+    <div class="relative mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+      <div class="grid gap-12 lg:grid-cols-12 lg:gap-10">
+
+        <!-- Ringkasan brand -->
+        <div class="lg:col-span-5">
+          <a href="#" class="inline-flex items-center rounded-xl bg-white p-2.5 shadow-lg shadow-black/30 transition-transform duration-300 hover:scale-105" aria-label="Kembali ke bagian atas">
+            <img src="logo-transparan.png" alt="Logo GENOS SOFTWARE KREASI" data-brand-alt class="h-8 w-auto" width="640" height="152" loading="lazy">
+          </a>
+          <p class="mt-5 max-w-sm text-sm leading-relaxed">Partner teknologi untuk konsultasi riset, bimbingan olah data, dan pengembangan purwarupa perangkat lunak &amp; keras — dikerjakan secara transparan, edukatif, dan terukur.</p>
+          <p class="mt-5 inline-flex items-center gap-2 text-xs font-medium text-stone-500">
+            <i data-lucide="shield-check" class="h-4 w-4 text-emerald-400"></i>
+            Patuh standar kejujuran akademik — fokus pada konsultasi &amp; pendampingan.
+          </p>
+        </div>
+
+        <!-- Tautan cepat -->
+        <div class="lg:col-span-3">
+          <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-stone-500">Navigasi</h3>
+          <ul class="mt-4 space-y-3 text-sm">
+            <li><a href="#layanan" class="inline-flex items-center gap-2 transition-colors hover:text-white"><i data-lucide="chevron-right" class="h-3.5 w-3.5 text-stone-600"></i>Layanan</a></li>
+            <li><a href="#keunggulan" class="inline-flex items-center gap-2 transition-colors hover:text-white"><i data-lucide="chevron-right" class="h-3.5 w-3.5 text-stone-600"></i>Keunggulan</a></li>
+            <li><a href="#alur-kerja" class="inline-flex items-center gap-2 transition-colors hover:text-white"><i data-lucide="chevron-right" class="h-3.5 w-3.5 text-stone-600"></i>Alur Kerja</a></li>
+            <li><a href="#faq" class="inline-flex items-center gap-2 transition-colors hover:text-white"><i data-lucide="chevron-right" class="h-3.5 w-3.5 text-stone-600"></i>FAQ</a></li>
+          </ul>
+        </div>
+
+        <!-- Kontak -->
+        <div class="lg:col-span-4">
+          <h3 class="text-xs font-bold uppercase tracking-[0.16em] text-stone-500">Hubungi Kami</h3>
+          <ul class="mt-4 space-y-4 text-sm">
+            <li class="flex items-start gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400">
+                <svg class="h-4 w-4" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>
+              </span>
+              <span>
+                <a data-wa href="https://wa.me/6289688361141?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20pengembangan%20sistem%2Friset." target="_blank" rel="noopener noreferrer" class="font-semibold text-white transition-colors hover:text-emerald-300">
+                  <span data-wa-number>+62 896-8836-1141</span>
+                </a>
+                <span class="mt-0.5 block text-xs text-stone-500">Respons cepat · setiap hari kerja</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-primary/15 text-orange-300 ring-1 ring-orange-400/20">
+                <i data-lucide="instagram" class="h-4 w-4"></i>
+              </span>
+              <span>
+                <a data-ig href="https://instagram.com/genos_kreasii" target="_blank" rel="noopener noreferrer" class="font-semibold text-white transition-colors hover:text-orange-300">
+                  <span data-ig-text>@genos_kreasii</span>
+                </a>
+                <span class="mt-0.5 block text-xs text-stone-500">DM Instagram · update proyek terbaru</span>
+              </span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-white/10 text-stone-300">
+                <i data-lucide="clock" class="h-4 w-4"></i>
+              </span>
+              <span>
+                <span class="font-semibold text-white">Senin–Sabtu · 09.00–21.00 WIB</span>
+                <span class="mt-0.5 block text-xs text-stone-500">Di luar jam kerja akan dibalas keesokan harinya</span>
+              </span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bilah bawah -->
+      <div class="mt-12 flex flex-col items-center justify-between gap-3 border-t border-white/10 pt-7 sm:flex-row">
+        <p class="text-xs text-stone-500">© 2026 <span class="font-semibold text-stone-300" data-brand>GENOS SOFTWARE KREASI</span>. All rights reserved.</p>
+        <p class="text-xs text-stone-600">Konsultasi Riset · Olah Data · Pengembangan Purwarupa</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ════════════════════════ TOMBOL WHATSAPP MELAYANG ════════════════════════ -->
+  <a data-wa href="https://wa.me/6289688361141?text=Halo%2C%20saya%20ingin%20konsultasi%20mengenai%20layanan%20pengembangan%20sistem%2Friset." target="_blank" rel="noopener noreferrer"
+     aria-label="Chat sekarang via WhatsApp"
+     class="group fixed bottom-5 right-5 z-50 flex items-center gap-3 sm:bottom-7 sm:right-7">
+    <span class="pointer-events-none hidden translate-x-2 whitespace-nowrap rounded-full border border-stone-200/80 bg-white px-4 py-2 text-xs font-semibold text-stone-700 opacity-0 shadow-lg transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100 sm:block">
+      Butuh bantuan? Chat kami
+    </span>
+    <span class="animate-wa-pulse relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-white shadow-xl shadow-emerald-500/40 transition-transform duration-300 group-hover:scale-110">
+      <svg class="relative h-7 w-7" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-wa"/></svg>
+    </span>
+  </a>
+
+  <!-- Lucide Icons (CDN) -->
+  <script src="https://unpkg.com/lucide@0.453.0/dist/umd/lucide.min.js"></script>
+
+  <!-- ════════════════════════ JAVASCRIPT (VANILLA) ════════════════════════ -->
+  <script>
+    /* ================================================================
+       KONFIGURASI SITUS — cukup ubah nilai di objek SITE di bawah ini.
+       Nama brand, link WhatsApp, dan email akan otomatis diterapkan
+       ke seluruh elemen halaman yang bersangkutan.
+       ================================================================ */
+    var SITE = {
+      brand: 'GENOS SOFTWARE KREASI',      // nama brand Anda
+      waNumber: '6289688361141',        // WhatsApp Anda (format internasional, tanpa "+")
+      waDisplay: '+62 896-8836-1141',   // tampilan nomor di footer
+      waMessage: 'Halo, saya ingin konsultasi mengenai layanan pengembangan sistem/riset.',
+      instagram: 'genos_kreasii',       // username Instagram Anda (tanpa "@")
+      titleSuffix: '— Konsultasi Riset & Pengembangan Purwarupa Digital'
+    };
+
+    var WA_URL = 'https://wa.me/' + SITE.waNumber + '?text=' + encodeURIComponent(SITE.waMessage);
+
+    /* Terapkan konfigurasi ke seluruh halaman */
+    document.querySelectorAll('[data-brand]').forEach(function (el) { el.textContent = SITE.brand; });
+    document.querySelectorAll('img[data-brand-alt]').forEach(function (el) { el.alt = 'Logo ' + SITE.brand; });
+    document.querySelectorAll('a[data-wa]').forEach(function (a) { a.href = WA_URL; });
+    document.querySelectorAll('[data-wa-number]').forEach(function (el) { el.textContent = SITE.waDisplay; });
+    document.querySelectorAll('a[data-ig]').forEach(function (a) { a.href = 'https://instagram.com/' + SITE.instagram; });
+    document.querySelectorAll('[data-ig-text]').forEach(function (el) { el.textContent = '@' + SITE.instagram; });
+    document.title = SITE.brand + ' ' + SITE.titleSuffix;
+
+    /* Inisialisasi ikon Lucide */
+    if (window.lucide) { lucide.createIcons(); }
+
+    /* Navbar: efek bayangan saat halaman digulir */
+    var header = document.getElementById('site-header');
+    var progress = document.getElementById('scroll-progress');
+    function onScroll() {
+      header.classList.toggle('is-scrolled', window.scrollY > 8);
+      var max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll, { passive: true });
+
+    /* Menu seluler (hamburger) */
+    var menuBtn = document.getElementById('menu-toggle');
+    var mobileMenu = document.getElementById('mobile-menu');
+    var iconOpen = document.getElementById('icon-open');
+    var iconClose = document.getElementById('icon-close');
+
+    function setMenu(open) {
+      mobileMenu.classList.toggle('hidden', !open);
+      iconOpen.classList.toggle('hidden', open);
+      iconClose.classList.toggle('hidden', !open);
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.setAttribute('aria-label', open ? 'Tutup menu navigasi' : 'Buka menu navigasi');
+    }
+    menuBtn.addEventListener('click', function () {
+      setMenu(mobileMenu.classList.contains('hidden'));
+    });
+    mobileMenu.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { setMenu(false); });
+    });
+
+    /* Akordeon FAQ — satu item terbuka pada satu waktu */
+    var faqItems = Array.prototype.slice.call(document.querySelectorAll('.faq-item'));
+    faqItems.forEach(function (item) {
+      var btn = item.querySelector('.faq-btn');
+      btn.addEventListener('click', function () {
+        var wasOpen = item.classList.contains('open');
+        faqItems.forEach(function (other) {
+          other.classList.remove('open');
+          other.querySelector('.faq-btn').setAttribute('aria-expanded', 'false');
+        });
+        if (!wasOpen) {
+          item.classList.add('open');
+          btn.setAttribute('aria-expanded', 'true');
+        }
+      });
+    });
+
+    /* Animasi elemen muncul saat masuk layar */
+    var revealEls = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+    function finishReveal(el) {
+      el.style.transitionDelay = '';
+      el.removeAttribute('data-reveal');
+    }
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) { return; }
+          var el = entry.target;
+          el.classList.add('revealed');
+          el.addEventListener('transitionend', function handle(e) {
+            if (e.target !== el) { return; }
+            el.removeEventListener('transitionend', handle);
+            finishReveal(el);
+          });
+          io.unobserve(el);
+        });
+      }, { threshold: 0.15, rootMargin: '0px 0px -48px 0px' });
+      revealEls.forEach(function (el) { io.observe(el); });
+    } else {
+      revealEls.forEach(function (el) { el.classList.add('revealed'); finishReveal(el); });
+    }
+  </script>
+</body>
+</html>
